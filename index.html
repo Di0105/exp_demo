@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ocean Climatology Atlas | 1996–2025</title>
+  <link rel="stylesheet" href="atlas.css">
+  <script defer src="plotly-basic-3.1.0.min.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="atlas.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <div>
+        <p class="wordmark">WESTERN NORTH PACIFIC &amp; SOUTH CHINA SEA</p>
+        <h1>Ocean Climatology Atlas</h1>
+      </div>
+      <div class="record">
+        <strong>1996–2025</strong>
+        <span>5 stations / 8 metrics</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell workspace">
+    <aside class="station-rail" aria-label="Stations">
+      <h2 class="rail-heading">Stations</h2>
+      <div id="stations" class="station-list"></div>
+      <label class="mobile-stations" for="station-select">Station
+        <select id="station-select"></select>
+      </label>
+    </aside>
+
+    <div class="analysis-view">
+      <div class="view-controls">
+        <div class="periods" role="group" aria-label="Period">
+          <button type="button" data-period="annual" aria-pressed="true">Annual</button>
+          <button type="button" data-period="MJJASON" aria-pressed="false">May–Nov</button>
+        </div>
+        <div class="year-controls" id="year-controls">
+          <button type="button" class="back" id="back-to-overview" hidden>← 30-year view</button>
+          <label for="year-select">Year</label>
+          <select id="year-select"><option value="">All years</option></select>
+        </div>
+      </div>
+
+      <div class="view-heading" aria-live="polite">
+        <h2><span id="site-coordinates" class="coordinates"></span><span id="site-name"></span></h2>
+        <p id="view-period"></p>
+      </div>
+      <div id="metrics" class="metric-options" role="group" aria-label="Ocean metric"></div>
+
+      <section class="plot-section" aria-labelledby="metric-heading">
+        <div class="plot-heading">
+          <h3 id="metric-heading"></h3>
+          <div class="legend" role="group" aria-label="Chart series">
+            <button type="button" data-series="0" aria-pressed="true"><span class="mark bar"></span>Ocean anomaly</button>
+            <button type="button" data-series="1" aria-pressed="true"><span class="mark oni"></span>ONI (°C)</button>
+            <button type="button" data-series="2" aria-pressed="true"><span class="mark pdo"></span>PDO</button>
+          </div>
+        </div>
+        <div class="axis-captions"><span>Climate indices</span><span id="ocean-axis"></span></div>
+        <div id="chart" class="chart" role="region" aria-labelledby="metric-heading"></div>
+        <p id="chart-error" role="alert" hidden>The atlas could not load its chart or data.</p>
+        <noscript><p>JavaScript is required to display the atlas.</p></noscript>
+      </section>
+
+      <details class="values">
+        <summary>Values</summary>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Ocean and climate index values">
+          <table>
+            <thead id="values-head"></thead>
+            <tbody id="values-body"></tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </main>
+
+  <footer class="shell sources">
+    <span id="domain"></span>
+    <div>
+      <a href="https://doi.org/10.48670/moi-00021">Generated using E.U. Copernicus Marine Service Information (GLORYS12V1)</a>
+      <a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff/ONI_v5.php">NOAA CPC ONI</a>
+      <a href="https://www.ncei.noaa.gov/access/monitoring/pdo/">NOAA NCEI PDO</a>
+    </div>
+  </footer>
+</body>
+</html>
