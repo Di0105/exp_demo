@@ -12,9 +12,7 @@
   --oni: #0089bc;
   --pdo: #d32375;
   --sla: #1b7f79;
-  --d26: #c85a17;
-  --t60: #b81d65;
-  --ds100: #1d4e89;
+  --comparison: #a74419;
   --display: Georgia, "Times New Roman", serif;
   --ui: "Trebuchet MS", "Noto Sans", sans-serif;
 }
@@ -63,7 +61,8 @@ h1 { margin: 0; font: 400 37px/1.1 var(--display); }
 .analysis-view { min-width: 0; }
 .view-controls { display: flex; justify-content: space-between; gap: 10px 14px; align-items: center; flex-wrap: wrap; }
 .controls-right { display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; }
-.jump-link { font-weight: 700; font-size: 15px; color: var(--link); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.compare-button { min-height: 40px; padding: 4px 12px; border: 1px solid var(--edge); border-radius: 4px; background: var(--wash); font-weight: 700; }
+.compare-button[aria-pressed="true"] { background: var(--pine); border-color: var(--pine); color: white; }
 .periods { display: inline-grid; grid-template-columns: repeat(2, 1fr); padding: 3px; border: 1px solid var(--edge); border-radius: 5px; background: var(--wash); }
 .periods button { min-width: 82px; min-height: 36px; border-radius: 3px; border: 0; background: transparent; padding: 4px 12px; font-weight: 700; }
 .periods button[aria-pressed="true"] { background: var(--pine); color: white; }
@@ -82,20 +81,16 @@ select { min-height: 40px; padding: 6px 9px; border: 1px solid #91a99f; border-r
 .plot-section { padding-top: 18px; }
 .plot-heading { display: flex; align-items: baseline; gap: 6px 18px; flex-wrap: wrap; justify-content: space-between; }
 .plot-heading h3 { margin: 0; font-size: 19px; line-height: 1.25; }
-.metric-note { margin: 10px 0 4px; padding: 8px 12px; border-left: 4px solid var(--pine); background: var(--wash); font-size: 15px; font-weight: 700; color: var(--ink); }
 .legend { display: flex; flex-wrap: wrap; gap: 0 12px; padding-block: 2px; }
 .legend button { display: flex; align-items: center; gap: 6px; min-height: 34px; padding: 3px 0; border: 0; background: none; font-size: 14px; }
 .legend button[aria-pressed="false"] { text-decoration: line-through; text-decoration-thickness: 2px; }
 .mark { width: 18px; height: 3px; display: inline-block; flex: none; background: var(--oni); }
 .mark.bar { height: 8px; background: var(--bar); }
 .mark.pdo { background: var(--pdo); }
-.mark.sla { height: 9px; background: var(--sla); }
-.mark.d26 { height: 3px; background: var(--d26); }
-.mark.t60 { height: 3px; background: var(--t60); }
-.mark.ds100 { height: 3px; background: var(--ds100); }
-.mark.regime { height: 11px; background: #f2dfb3; border: 1px solid #b58d33; }
 .axis-captions { display: flex; justify-content: space-between; gap: 12px; padding-top: 8px; font-size: 14px; font-weight: 700; }
 .axis-captions span:last-child { text-align: right; }
+.plot-section.comparing #left-axis { color: var(--sla); }
+.plot-section.comparing #ocean-axis { color: var(--comparison); }
 .chart { height: clamp(320px, 48vh, 550px); width: 100%; }
 .annual-overview .nsewdrag { cursor: pointer !important; }
 #chart-error { margin: 0; padding: 12px; border: 1px solid var(--edge); }
@@ -106,39 +101,6 @@ table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-nu
 th, td { padding: 6px 10px; text-align: right; border-bottom: 1px solid var(--edge); }
 th:first-child, td:first-child { text-align: left; }
 thead { background: var(--wash); }
-
-.mechanism-section { padding-block: 28px 26px; border-top: 2px solid var(--pine); margin-top: 10px; }
-.mech-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px 20px; flex-wrap: wrap; }
-.mech-header h2 { margin: 0; font: 700 25px/1.2 var(--display); color: var(--ink); }
-.mech-subtitle { margin: 6px 0 0; font-size: 15px; font-weight: 700; color: var(--ink); }
-.mech-sites { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
-.mech-sites button {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  text-align: left;
-  padding: 10px 14px;
-  border: 1px solid var(--edge);
-  border-left: 4px solid transparent;
-  border-radius: 4px;
-  background: var(--wash);
-  font-weight: 700;
-}
-.mech-sites button:hover { background: #fff; }
-.mech-sites button[aria-pressed="true"] { background: var(--selected); border-color: var(--pine); border-left-color: var(--pine); }
-.mech-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; padding: 8px 12px; border: 1px solid var(--edge); border-radius: 4px; background: #fff; font-size: 14px; font-weight: 700; }
-.mech-legend > span { display: inline-flex; align-items: center; gap: 6px; }
-.mech-panels { display: grid; gap: 18px; margin-top: 16px; }
-.mech-panel { padding: 14px 16px 8px; border: 1px solid var(--edge); border-radius: 5px; background: #fff; }
-.mech-panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 16px; flex-wrap: wrap; }
-.mech-panel-head h3 { margin: 0; font-size: 18px; color: var(--ink); }
-.mech-stats { margin: 0; font-size: 14px; font-weight: 700; color: var(--pine); font-variant-numeric: tabular-nums; }
-.cap-sla { color: var(--sla); }
-.cap-d26 { color: var(--d26); }
-.cap-t60 { color: var(--t60); }
-.cap-ds100 { color: var(--ds100); }
-.mech-chart { height: 225px; width: 100%; }
-.mech-caption { margin: 16px 0 0; padding: 12px 14px; border-left: 4px solid var(--pine); background: var(--wash); font-size: 15px; line-height: 1.5; color: var(--ink); }
 
 .sources { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 20px; padding-block: 14px 22px; border-top: 1px solid var(--edge); font-size: 14px; }
 .sources div { display: flex; gap: 6px 14px; flex-wrap: wrap; }
@@ -161,7 +123,6 @@ thead { background: var(--wash); }
   .station-list, .rail-heading { display: none; }
   .mobile-stations { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 9px; font-weight: 700; }
   .mobile-stations select { width: 100%; }
-  .jump-link { white-space: normal; font-size: 14px; }
   .periods button { min-width: 65px; padding-inline: 6px; }
   .year-controls { gap: 5px; }
   .view-heading { padding-block: 14px 10px; }
@@ -171,11 +132,4 @@ thead { background: var(--wash); }
   .plot-heading h3 { font-size: 17px; }
   .axis-captions { font-size: 13px; }
   .chart { height: 335px; }
-  .mechanism-section { padding-block: 20px; }
-  .mech-header h2 { font-size: 21px; }
-  .mech-sites { grid-template-columns: 1fr; }
-  .mech-panel { padding: 10px 10px 6px; }
-  .mech-panel-head h3 { font-size: 16px; }
-  .mech-stats { font-size: 13px; }
-  .mech-chart { height: 215px; }
 }
