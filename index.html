@@ -18,7 +18,7 @@
       </div>
       <div class="record">
         <strong>1996–2025</strong>
-        <span>5 stations / 8 metrics</span>
+        <span>5 stations / 9 metrics</span>
       </div>
     </div>
   </header>
@@ -38,10 +38,13 @@
           <button type="button" data-period="annual" aria-pressed="true">Annual</button>
           <button type="button" data-period="MJJASON" aria-pressed="false">May–Nov</button>
         </div>
-        <div class="year-controls" id="year-controls">
-          <button type="button" class="back" id="back-to-overview" hidden>← 30-year view</button>
-          <label for="year-select">Year</label>
-          <select id="year-select"><option value="">All years</option></select>
+        <div class="controls-right">
+          <a class="jump-link" href="#scs-mechanism">SCS Mechanism: SLA vs. D26 / T60 / ΔS100 ↓</a>
+          <div class="year-controls" id="year-controls">
+            <button type="button" class="back" id="back-to-overview" hidden>← 30-year view</button>
+            <label for="year-select">Year</label>
+            <select id="year-select"><option value="">All years</option></select>
+          </div>
         </div>
       </div>
 
@@ -60,6 +63,7 @@
             <button type="button" data-series="2" aria-pressed="true"><span class="mark pdo"></span>PDO</button>
           </div>
         </div>
+        <p id="metric-note" class="metric-note" hidden></p>
         <div class="axis-captions"><span>Climate indices</span><span id="ocean-axis"></span></div>
         <div id="chart" class="chart" role="region" aria-labelledby="metric-heading"></div>
         <p id="chart-error" role="alert" hidden>The atlas could not load its chart or data.</p>
@@ -78,10 +82,69 @@
     </div>
   </main>
 
+  <section id="scs-mechanism" class="shell mechanism-section" aria-labelledby="mechanism-heading">
+    <div class="mech-header">
+      <div>
+        <h2 id="mechanism-heading">South China Sea Mechanism Comparison: SLA vs. D26 / T60 / ΔS100</h2>
+        <p id="mech-subtitle" class="mech-subtitle"></p>
+      </div>
+      <div class="periods" role="group" aria-label="Mechanism comparison period">
+        <button type="button" data-mech-period="MJJASON" aria-pressed="true">May–Nov</button>
+        <button type="button" data-mech-period="annual" aria-pressed="false">Annual</button>
+      </div>
+    </div>
+
+    <div id="mech-sites" class="mech-sites" role="group" aria-label="South China Sea stations"></div>
+
+    <div class="mech-legend" aria-label="Mechanism series key">
+      <span><span class="mark sla"></span>CMEMS SLA (left axis, cm)</span>
+      <span><span class="mark d26"></span>D26 anomaly (m)</span>
+      <span><span class="mark t60"></span>T60 anomaly (°C)</span>
+      <span><span class="mark ds100"></span>ΔS100 anomaly (PSU/100 m)</span>
+      <span><span class="mark regime"></span>2020–2025 recent period</span>
+    </div>
+
+    <div class="mech-panels">
+      <article class="mech-panel">
+        <div class="mech-panel-head">
+          <h3>(a) 26°C Isotherm Depth (D26) vs. Satellite SLA</h3>
+          <p id="mech-stats-d26" class="mech-stats"></p>
+        </div>
+        <div class="axis-captions"><span class="cap-sla">CMEMS SLA (cm)</span><span class="cap-d26">D26 anomaly (m)</span></div>
+        <div id="mech-chart-d26" class="mech-chart" role="region" aria-label="D26 vs SLA chart"></div>
+      </article>
+
+      <article class="mech-panel">
+        <div class="mech-panel-head">
+          <h3>(b) 60 m Subsurface Temperature (T60) vs. Satellite SLA</h3>
+          <p id="mech-stats-t60" class="mech-stats"></p>
+        </div>
+        <div class="axis-captions"><span class="cap-sla">CMEMS SLA (cm)</span><span class="cap-t60">T60 anomaly (°C)</span></div>
+        <div id="mech-chart-t60" class="mech-chart" role="region" aria-label="T60 vs SLA chart"></div>
+      </article>
+
+      <article class="mech-panel">
+        <div class="mech-panel-head">
+          <h3>(c) 0–100 m Salinity Stratification (ΔS100) vs. Satellite SLA</h3>
+          <p id="mech-stats-ds100" class="mech-stats"></p>
+        </div>
+        <div class="axis-captions"><span class="cap-sla">CMEMS SLA (cm)</span><span class="cap-ds100">ΔS100 anomaly (PSU/100 m)</span></div>
+        <div id="mech-chart-ds100" class="mech-chart" role="region" aria-label="Delta S100 vs SLA chart"></div>
+      </article>
+    </div>
+
+    <p class="mech-caption">
+      <strong>Physical reading:</strong> All four series are centered to their common 2003–2025 mean with long-term trends retained.
+      Positive SLA during 2020–2025 closely tracks a deeper 26°C isotherm (D26) and warmer 60 m subsurface water (T60), which weaken tropical cyclone cold-wake cooling.
+      Stronger 0–100 m salinity stratification (ΔS100) in 2022–2025 adds barrier-layer reinforcement beyond thermal expansion alone.
+      Because GLORYS12V1 assimilates satellite altimetry SLA, the SLA–D26/T60 agreement reflects thermosteric consistency rather than two independent instruments.
+    </p>
+  </section>
+
   <footer class="shell sources">
     <span id="domain"></span>
     <div>
-      <a href="https://doi.org/10.48670/moi-00021">Generated using E.U. Copernicus Marine Service Information (GLORYS12V1)</a>
+      <a href="https://doi.org/10.48670/moi-00021">Generated using E.U. Copernicus Marine Service Information (GLORYS12V1 &amp; MIOST DT2024 SLA)</a>
       <a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff/ONI_v5.php">NOAA CPC ONI</a>
       <a href="https://www.ncei.noaa.gov/access/monitoring/pdo/">NOAA NCEI PDO</a>
     </div>
